@@ -1,0 +1,5 @@
+west:
+  command: C:\Projects\Zephyr-Library\Zephyr_4.4\zephyrproject\.venv\Scripts\west
+    build -b nucleo_l053r8
+  topdir: C:\Projects\Zephyr-Library\Zephyr_4.4\zephyrproject
+  version: 1.5.0

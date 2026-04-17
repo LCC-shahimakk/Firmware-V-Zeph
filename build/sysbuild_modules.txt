@@ -1,0 +1,1 @@
+"mcuboot":"C:/Projects/Zephyr-Library/Zephyr_4.4/zephyrproject/bootloader/mcuboot":"C:/Projects/Zephyr-Library/Zephyr_4.4/zephyrproject/bootloader/mcuboot/boot/zephyr/sysbuild"

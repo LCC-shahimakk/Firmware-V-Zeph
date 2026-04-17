@@ -1,0 +1,2 @@
+# Load Zephyr board defconfig descriptions.
+osource "C:/Projects/Zephyr-Library/Zephyr_4.4/zephyrproject/zephyr/boards/st/nucleo_l053r8/Kconfig.defconfig"
