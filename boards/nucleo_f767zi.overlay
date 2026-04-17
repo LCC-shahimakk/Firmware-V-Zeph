@@ -1,0 +1,34 @@
+/ {
+    /* 1. Create the nicknames for your C code */
+    aliases {
+        out0 = &f7_led_green;
+        out1 = &gen_out_1;
+        in0  = &f7_btn_blue;
+        in1  = &gen_in_1;
+    };
+
+    /* 2. Define the physical hardware directly */
+    leds {
+        compatible = "gpio-leds";
+        f7_led_green: f7_led_green {
+            gpios = <&gpiob 0 GPIO_ACTIVE_HIGH>; /* Physical Pin PB0 */
+            label = "User LD1 Green";
+        };
+        gen_out_1: gen_out_1 {
+            gpios = <&gpiob 3 GPIO_ACTIVE_HIGH>; /* Physical Pin PB3 */
+            label = "Generic Output 1";
+        };
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+        f7_btn_blue: f7_btn_blue {
+            gpios = <&gpioc 13 GPIO_ACTIVE_LOW>; /* Physical Pin PC13 */
+            label = "User Button";
+        };
+        gen_in_1: gen_in_1 {
+            gpios = <&gpioa 1 GPIO_ACTIVE_HIGH>; /* Physical Pin PA1 */
+            label = "Generic Input 1";
+        };
+    };
+};

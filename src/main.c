@@ -1,22 +1,23 @@
 #include <zephyr/kernel.h>
-#include <zephyr/drivers/gpio.h>
+#include <zephyr/logging/log.h>
+#include "app/sys_manager.h"
 
-/* The devicetree node identifier for the "led0" alias. */
-#define LED0_NODE DT_ALIAS(led0)
+LOG_MODULE_REGISTER(main);
 
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
-
-int main(void)
-{
-    if (!gpio_is_ready_dt(&led)) {
-        return 0;
+int main(void) {
+    // Initialize all hardware via the manager
+    if (sys_manager_init() < 0) {
+        LOG_ERR("System initialization failed. Halting.");
+        return 0; 
     }
 
-    gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
+    LOG_INF("Firmware-V-Zeph started successfully.");
 
     while (1) {
-        gpio_pin_toggle_dt(&led);
-        k_msleep(500); // 500ms delay
+        // Main thread can now be used for system heartbeats
+        // or low-priority background monitoring.
+        k_msleep(1000);
     }
+    
     return 0;
 }

@@ -1,0 +1,25 @@
+/ {
+    aliases {
+        out0 = &green_led_2;   /* Onboard LED */
+        out1 = &gen_out_1;     /* The one causing the error */
+        in0  = &user_button;
+        in1  = &gen_in_1;
+    };
+
+    /* You must define the node before you can alias it! */
+    outputs {
+        compatible = "gpio-leds";
+        gen_out_1: gen_out_1 {
+            gpios = <&gpiob 3 GPIO_ACTIVE_HIGH>; /* Example: PB3 */
+            label = "Generic Output 1";
+        };
+    };
+
+    inputs {
+        compatible = "gpio-keys";
+        gen_in_1: gen_in_1 {
+            gpios = <&gpioa 1 GPIO_ACTIVE_HIGH>; /* Example: PA1 */
+            label = "Generic Input 1";
+        };
+    };
+};
